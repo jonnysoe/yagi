@@ -1,0 +1,43 @@
+[package]
+name = "yagi"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Yet Another GUI Installer - a fast Rust rewrite of aqtinstall with CLI and GPUI GUI"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+crossbeam-channel = "0.5"
+hex = "0.4"
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "native-tls"] }
+roxmltree = "0.20"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sevenz-rust2 = { version = "0.30", default-features = false, features = ["util"] }
+sha2 = "0.10"
+tempfile = "3"
+thiserror = "2"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+gpui = "0.3.0"
+gpui_platform = "0.3.0"
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Console",
+    "Win32_System_Threading",
+] }
+
+[target.'cfg(target_os = "windows")'.build-dependencies]
+embed-resource = "3"
+ico = "0.6"
+resvg = { version = "0.49", default-features = false }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
